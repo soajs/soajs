@@ -1,7 +1,7 @@
 {
   "name": "soajs",
   "description": "soajs framework",
-  "version": "4.1.24",
+  "version": "4.1.25",
   "author": {
     "name": "soajs team",
     "email": "team@soajs.org"
@@ -45,6 +45,6 @@
     "qs": "6.16.2",
     "safe-regex": "2.1.1",
     "soajs.core.libs": "1.2.2",
-    "soajs.core.modules": "5.2.22"
+    "soajs.core.modules": "5.2.23"
   }
 }
