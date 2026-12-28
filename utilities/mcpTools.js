@@ -247,6 +247,11 @@ function extractMCPTools(schema) {
 		}
 		for (let route in schema[method]) {
 			if (Object.hasOwnProperty.call(schema[method], route) && isObject(schema[method][route])) {
+				// a route can opt out of the MCP tool list: "mcp": false beside "l"
+				let info = schema[method][route]._apiInfo;
+				if (isObject(info) && info.mcp === false) {
+					continue;
+				}
 				tools.push(buildTool(method, route, schema[method][route], schema.commonFields));
 			}
 		}
