@@ -35,6 +35,13 @@ module.exports = {
 					"l": "HEllo world",
 					"group": "SOAJS",
 				}
+			},
+			'/hello/notool': {
+				"_apiInfo": {
+					"l": "Not an MCP tool",
+					"group": "SOAJS",
+					"mcp": false
+				}
 			}
 		}
 	}
