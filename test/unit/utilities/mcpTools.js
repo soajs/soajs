@@ -134,6 +134,29 @@ describe("Testing utilities mcpTools", () => {
 		done();
 	});
 
+	it("Success - a route with mcp false is left out, its neighbours and commonFields are not", (done) => {
+		let list = mcpTools.extractMCPTools({
+			"commonFields": {
+				"limit": {"source": ["query.limit"], "validation": {"type": "integer"}}
+			},
+			"get": {
+				"/a": {"_apiInfo": {"l": "A"}, "commonFields": ["limit"]},
+				"/b": {"_apiInfo": {"l": "B", "mcp": false}, "commonFields": ["limit"]},
+				"/c": {"_apiInfo": {"l": "C", "mcp": true}},
+				"/d": {"_apiInfo": {"l": "D", "mcp": "false"}},
+				"/e": {"_apiInfo": {"l": "E", "mcp": 0}}
+			},
+			"post": {
+				"/b": {"_apiInfo": {"l": "B post"}}
+			}
+		});
+		assert.deepStrictEqual(list.map((t) => t.m + " " + t.v), ["get /a", "get /c", "get /d", "get /e", "post /b"]);
+		let a = list[0];
+		assert.deepStrictEqual(a.inputSchema.properties.limit, {"type": "integer"});
+		assert.deepStrictEqual(Object.keys(a.fields), ["limit"]);
+		done();
+	});
+
 	it("Success - commonFields are added and win over local fields, a default is not required", (done) => {
 		let tool = find("get", "/users");
 		assert.deepStrictEqual(tool.inputSchema, {
