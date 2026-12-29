@@ -51,7 +51,7 @@ IMFV is based on json schema, support multiple sources with priority, and defaul
 3. Complex schema (objects, arrays)
 4. Custom format, type and schemas
 
-The same schema gives the service's MCP tools (`GET /mcp/tools` on the maintenance port): one tool per route, labelled by `_apiInfo.l`. A route can opt out of the MCP tool list with `"mcp": false` beside `"l"`: `"_apiInfo": {"l": "Label", "mcp": false}`.
+The same schema gives the service's MCP tools (`GET /mcp/tools` on the maintenance port): one tool per route, labelled by `_apiInfo.l`.
 
 ### 4. Security: oAuth, device and geo
 soajs offers comprehensive security mechanisms to protect your APIs from outside and unwanted access:
